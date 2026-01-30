@@ -1,5 +1,5 @@
 import readline from 'readline/promises'
-import { readFuvarosokCSV, saveFuvar } from './csvService.js';
+import { readFuvarokCSV, readFuvarosokCSV, saveFuvar } from './csvService.js';
 import { Fuvar } from '../models/Fuvar.js';
 
 export async function ujFuvar() {
@@ -20,4 +20,15 @@ export async function ujFuvar() {
     const fuvar = new Fuvar(fuvaros.nev, fogyasztas, ar, tavolsag);
     
     saveFuvar(fuvar);
+}
+
+export function legrovidebbUt() {
+    const fuvarok = readFuvarokCSV();
+    let min = fuvarok[0].tavolsag;
+    for (const fuvar of fuvarok) {
+        if (fuvar.tavolsag < min) {
+            min = fuvar.tavolsag;
+        }
+    }
+    return min;
 }

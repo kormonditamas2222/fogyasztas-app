@@ -1,16 +1,23 @@
 import { menu } from "./menu.js";
-import { readFuvarosokCSV } from "./services/csvService.js";
-import { ujFuvar } from "./services/fuvarService.js";
+import { readFuvarokCSV, readFuvarosokCSV } from "./services/csvService.js";
+import { legrovidebbUt, ujFuvar } from "./services/fuvarService.js";
 
 while (true) {
     const valasztas = await menu();
     switch (valasztas) {
-        case 1: 
+        case 1:
             await ujFuvar();
             break;
         case 2:
             const fuvarosok = readFuvarosokCSV();
             console.log(fuvarosok);
+            break;
+        case 3:
+            const fuvarok = readFuvarokCSV();
+            console.log(fuvarok);
+            break;
+        case 4:
+            console.log(legrovidebbUt())
             break;
         default: break;
     }
