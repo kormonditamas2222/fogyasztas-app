@@ -32,3 +32,14 @@ export function legrovidebbUt() {
     }
     return min;
 }
+
+export function legnagyobbFogyasztas(){
+    const fuvarok = readFuvarokCSV();
+    let max = fuvarok[0].fogyasztas * 100 / fuvarok[0].tavolsag;
+    for (const fuvar of fuvarok) {
+        if (fuvar.fogyasztas * 100 / fuvar.tavolsag > max) {
+            max = fuvar.fogyasztas * 100 / fuvar.tavolsag;
+        }
+    }
+    return max;
+}

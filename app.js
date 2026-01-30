@@ -1,6 +1,6 @@
 import { menu } from "./menu.js";
 import { readFuvarokCSV, readFuvarosokCSV } from "./services/csvService.js";
-import { legrovidebbUt, ujFuvar } from "./services/fuvarService.js";
+import { legnagyobbFogyasztas, legrovidebbUt, ujFuvar } from "./services/fuvarService.js";
 
 while (true) {
     const valasztas = await menu();
@@ -17,7 +17,10 @@ while (true) {
             console.log(fuvarok);
             break;
         case 4:
-            console.log(legrovidebbUt())
+            console.log(legrovidebbUt());
+            break;
+        case 5: 
+            console.log(legnagyobbFogyasztas());
             break;
         default: break;
     }
